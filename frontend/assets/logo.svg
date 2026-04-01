@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Little Customer Registration logo">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="40" fill="#0b1833"/>
+  <path d="M54 74c24 2 37 14 45 37l-24 8c-4-11-10-16-21-17z" fill="#22c55e"/>
+  <path d="M94 58c20 5 30 19 32 42l-22 3c-1-14-6-22-16-25z" fill="#3b82f6"/>
+  <path d="M132 38c31 14 43 39 38 73l-24-4c4-20-2-35-20-47z" fill="#ef4444"/>
+  <circle cx="140" cy="160" r="62" fill="none" stroke="#facc15" stroke-width="24"/>
+  <path d="M202 160h-34" stroke="#0b1833" stroke-width="16" stroke-linecap="round"/>
+  <text x="34" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="url(#g1)">LCR</text>
+</svg>

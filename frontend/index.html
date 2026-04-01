@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>little custmer regstration</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-bg"></div>
+    <section id="welcomePage" class="screen-page">
+      <div class="screen-card">
+        <img src="./assets/logo.svg" alt="Little Customer Registration Logo" class="welcome-logo" />
+        <div class="top-actions welcome-actions">
+          <button id="themeToggleBtn" class="dark-btn" type="button">Night</button>
+          <button id="adminToggleBtn" class="dark-btn" type="button">Admin</button>
+        </div>
+        <h1>Welcome to Little Custmer Regstration</h1>
+        <p class="subtitle">Start here to continue registration</p>
+        <button id="startBtn" type="button">Next</button>
+      </div>
+    </section>
+
+    <div id="adminLoginModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h3>Admin Sign In</h3>
+        <p class="hint">Enter your admin username and password.</p>
+        <form id="adminModalLoginForm" class="modal-form">
+          <label>
+            Username
+            <input type="text" id="modalAdminUsername" placeholder="temu" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="modalAdminPassword" placeholder="Enter password" required />
+          </label>
+          <div id="adminModalMessage" class="message"></div>
+          <div class="modal-actions">
+            <button id="adminModalCancelBtn" class="secondary-btn" type="button">Cancel</button>
+            <button id="adminModalSubmitBtn" type="submit">Sign In</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section id="choicePage" class="screen-page hidden">
+      <div class="screen-card">
+        <h2 id="choiceHeading">Select Customer Type</h2>
+
+        <div class="mode-switch" id="choiceModeSwitch">
+          <button id="choiceIndividualBtn" type="button" class="mode-btn active">Individual</button>
+          <button id="choiceNonIndividualBtn" type="button" class="mode-btn">Non-Individual</button>
+          <button id="choiceCheckBtn" type="button" class="mode-btn">Check</button>
+        </div>
+
+        <div id="choiceBottomNav" class="bottom-nav">
+          <button id="choiceBackBtn" class="secondary-btn" type="button">Back</button>
+          <button id="choiceHomeBtn" class="secondary-btn" type="button">Home</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkPage" class="screen-page hidden">
+      <div class="screen-card">
+        <h2>Check Registered Client</h2>
+        <p class="subtitle">Search by phone number to view client details</p>
+
+        <div class="phone-check-box">
+          <div class="phone-check-row">
+            <input type="text" id="checkPhoneInput" placeholder="Enter phone number" />
+            <button id="checkPhoneBtn" class="secondary-btn" type="button">Check Now</button>
+          </div>
+          <div id="checkPhoneMessage" class="message"></div>
+        </div>
+
+        <div id="checkResultCard" class="phone-check-box hidden">
+          <h3>Registered Information</h3>
+          <p><strong>Client ID:</strong> <span id="checkClientId">-</span></p>
+          <p><strong>Client Name:</strong> <span id="checkClientName">-</span></p>
+          <p><strong>Category:</strong> <span id="checkClientCategory">-</span></p>
+          <p><strong>Type:</strong> <span id="checkClientType">-</span></p>
+          <p><strong>Status:</strong> <span id="checkClientStatus">-</span></p>
+        </div>
+
+        <div class="bottom-nav">
+          <button id="checkPageBackBtn" class="secondary-btn" type="button">Back</button>
+          <button id="checkPageHomeBtn" class="secondary-btn" type="button">Home</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="appPage" class="hidden">
+    <header class="topbar">
+      <div class="session-tools">
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="registrationPanel" class="panel form-panel">
+        <h1>Little Custmer Regstration</h1>
+
+        <form id="registerForm">
+          <div id="modeLabel" class="mode-label">Current Mode: Individual Registration</div>
+
+          <label>
+            Client Type
+            <select id="clientType" required></select>
+          </label>
+
+          <label>
+            Client Name
+            <input type="text" id="clientName" required />
+          </label>
+
+          <label>
+            Email
+            <input type="email" id="email" required />
+          </label>
+
+          <label>
+            Phone
+            <input type="text" id="phone" required />
+          </label>
+
+          <label>
+            Address
+            <input type="text" id="addressLine" />
+          </label>
+
+          <div class="kyc-box" id="individualKycBox">
+            <h3>Individual KYC (Fixed to Individual)</h3>
+            <label>
+              Date of Birth
+              <input type="date" id="dateOfBirth" />
+            </label>
+            <label>
+              Gender
+              <select id="gender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              ID Type
+              <select id="nationalIdType">
+                <option value="NATIONAL_ID">National ID</option>
+                <option value="PASSPORT">Passport</option>
+              </select>
+            </label>
+            <label>
+              ID Number
+              <input type="text" id="nationalId" placeholder="Enter ID number" />
+            </label>
+            <label>
+              Occupation
+              <input type="text" id="occupation" />
+            </label>
+            <label>
+              Guardian Name (required for minors)
+              <input type="text" id="guardianName" />
+            </label>
+          </div>
+
+          <div class="kyc-box hidden" id="nonIndividualKycBox">
+            <h3>Non-Individual KYC (Fixed to Non-Individual)</h3>
+            <label>
+              Registration Number
+              <input type="text" id="registrationNumber" />
+            </label>
+            <label>
+              Tax ID
+              <input type="text" id="taxId" />
+            </label>
+            <label>
+              Incorporation Date
+              <input type="date" id="incorporationDate" />
+            </label>
+            <label>
+              Contact Person
+              <input type="text" id="contactPerson" />
+            </label>
+            <label>
+              Contact Person ID
+              <input type="text" id="contactPersonId" />
+            </label>
+          </div>
+
+          <button type="submit">Register Customer</button>
+        </form>
+
+        <div id="message" class="message"></div>
+      </section>
+
+      <section id="dashboardPanel" class="panel table-panel hidden">
+        <div class="table-head">
+          <h2>Dashboard</h2>
+          <div class="table-head-actions">
+            <input type="text" id="dashboardSearch" placeholder="Search account, name, email, phone, status" />
+            <button id="clearDashboardFiltersBtn" class="secondary-btn" type="button">Clear Filters</button>
+            <button id="refreshBtn" class="secondary-btn">Refresh</button>
+          </div>
+        </div>
+
+        <div id="adminFilters" class="admin-filters hidden">
+          <label>
+            Customer View
+            <select id="viewCategoryFilter">
+              <option value="ALL">All</option>
+              <option value="INDIVIDUAL">Individual</option>
+              <option value="NON_INDIVIDUAL">Non Individual</option>
+            </select>
+          </label>
+          <label>
+            Status View
+            <select id="viewStatusFilter">
+              <option value="ALL">All</option>
+              <option value="PENDING">Pending</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+              <option value="HOLD">Hold</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-label">Total</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-card pending">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="statPending">0</div>
+          </div>
+          <div class="stat-card approved">
+            <div class="stat-label">Approved</div>
+            <div class="stat-value" id="statApproved">0</div>
+          </div>
+          <div class="stat-card rejected">
+            <div class="stat-label">Rejected</div>
+            <div class="stat-value" id="statRejected">0</div>
+          </div>
+          <div class="stat-card hold">
+            <div class="stat-label">Hold</div>
+            <div class="stat-value" id="statHold">0</div>
+          </div>
+        </div>
+
+        <div class="admin-panel hidden" id="adminPanel">
+          <h3>Admin Panel</h3>
+          <p class="hint">Signed in admin can manage all status operations.</p>
+
+          <div id="adminInfoCard" class="admin-info hidden">
+            <strong>Logged in as:</strong> <span id="adminWho">-</span>
+          </div>
+
+          <div id="adminSecureArea" class="hidden">
+            <form id="statusUpdateForm" class="inline-form">
+              <input type="text" id="statusAccountNumber" placeholder="Client ID (4 digit)" />
+              <select id="newStatus">
+                <option value="PENDING">PENDING</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="REJECTED">REJECTED</option>
+                <option value="HOLD">HOLD</option>
+              </select>
+              <button type="submit">Update Status</button>
+            </form>
+
+            <div class="quick-status-row">
+              <button id="quickApproveBtn" type="button">Quick Approve</button>
+              <button id="quickRejectBtn" class="danger-btn" type="button">Quick Reject</button>
+              <button id="quickHoldBtn" class="secondary-btn" type="button">Quick Hold</button>
+            </div>
+
+            <form id="changePasswordForm" class="inline-form">
+              <input type="password" id="oldPassword" placeholder="Old Password" />
+              <input type="password" id="newPassword" placeholder="New Password" />
+              <button type="submit">Change Password</button>
+            </form>
+
+            <button id="loadHistoryBtn" class="secondary-btn">Load Status History</button>
+          </div>
+
+          <div id="adminMessage" class="message"></div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Client ID</th>
+                  <th>Client Name</th>
+                  <th>Old Status</th>
+                  <th>New Status</th>
+                  <th>Changed By</th>
+                  <th>Changed At</th>
+                </tr>
+              </thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Client ID</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Age</th>
+                <th>Status</th>
+                <th>Client ID</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div class="page-nav">
+      <button id="appBackBtn" class="secondary-btn" type="button">Back</button>
+      <button id="appHomeBtn" class="secondary-btn" type="button">Home</button>
+    </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
